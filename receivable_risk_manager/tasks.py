@@ -6,7 +6,6 @@ from receivable_risk_manager.services.customer_risk import recalculate_all_custo
 from receivable_risk_manager.services.follow_up import run_follow_up_check
 from receivable_risk_manager.services.invoice_risk import recalculate_all_invoice_risk_assessments
 
-
 LOGGER_NAME = "receivable_risk_manager"
 
 

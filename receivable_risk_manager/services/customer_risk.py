@@ -5,7 +5,6 @@ from receivable_risk_manager.services.risk_audit import log_risk_change
 from receivable_risk_manager.services.risk_scoring import calculate_customer_risk
 from receivable_risk_manager.services.risk_settings import get_scoring_settings
 
-
 CUSTOMER_DOCTYPE = "Receivables Customer"
 
 

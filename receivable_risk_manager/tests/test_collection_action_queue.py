@@ -71,7 +71,10 @@ class TestBatchStamping(unittest.TestCase):
 		return_value=["INV-1"],
 	)
 	def test_null_downstream_batch_fields_are_stamped(self, _get_invoice_ids, frappe):
-		frappe.get_all.side_effect = [[type("Row", (), {"name": "IRA-1"})()], [type("Row", (), {"name": "CA-1"})()]]
+		frappe.get_all.side_effect = [
+			[type("Row", (), {"name": "IRA-1"})()],
+			[type("Row", (), {"name": "CA-1"})()],
+		]
 
 		result = stamp_batch_on_downstream_records("RIMJ-1")
 
@@ -84,7 +87,13 @@ class TestBatchStamping(unittest.TestCase):
 		self.assertEqual(
 			frappe.db.set_value.call_args_list,
 			[
-				call("Invoice Risk Assessment", "IRA-1", "receivables_import_job", "RIMJ-1", update_modified=False),
+				call(
+					"Invoice Risk Assessment",
+					"IRA-1",
+					"receivables_import_job",
+					"RIMJ-1",
+					update_modified=False,
+				),
 				call("Collection Action", "CA-1", "receivables_import_job", "RIMJ-1", update_modified=False),
 			],
 		)

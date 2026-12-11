@@ -37,7 +37,6 @@ from receivable_risk_manager.services.collection_actions import (
 )
 from receivable_risk_manager.services.risk_audit import log_collection_action_event
 
-
 RUN_DOCTYPE = "AI Review Run"
 BATCH_MEMBER_DOCTYPE = "Receivables Batch Member"
 CUSTOMER_DOCTYPE = "Receivables Customer"
@@ -142,9 +141,7 @@ def discover_claude_cli():
 		)
 		candidates.extend(path for path in glob.glob(pattern) if os.path.isfile(path))
 
-	return pick_newest_by_version(candidates, CLAUDE_EXTENSION_VERSION_RE) or shutil.which(
-		CLAUDE_BINARY
-	)
+	return pick_newest_by_version(candidates, CLAUDE_EXTENSION_VERSION_RE) or shutil.which(CLAUDE_BINARY)
 
 
 def resolve_cli_path(configured_path, discover_fn=discover_claude_cli):
@@ -560,7 +557,6 @@ def run_ai_review(run_name):
 
 	run = frappe.get_doc(RUN_DOCTYPE, run_name)
 	settings = get_review_settings()
-	analysis_date = get_analysis_date()
 
 	run.db_set(
 		{
@@ -630,6 +626,7 @@ def run_ai_review(run_name):
 			frappe.db.commit()
 			return {"status": "Completed", "reason": "stale_batch", "assessments_in_scope": 0}
 
+	analysis_date = get_analysis_date() if rows else None
 	counters = {
 		"assessments_in_scope": len(rows),
 		"assessments_reviewed": 0,
@@ -728,9 +725,7 @@ def run_ai_review(run_name):
 				counters["error_rows"] += 1
 				error = frappe.get_traceback()
 				errors.append(error[:500])
-				frappe.log_error(
-					title=f"AI review row failed: {row.assessment_name}", message=error
-				)
+				frappe.log_error(title=f"AI review row failed: {row.assessment_name}", message=error)
 
 		if counters["assessments_reviewed"] % COMMIT_EVERY < chunk_size:
 			frappe.db.commit()

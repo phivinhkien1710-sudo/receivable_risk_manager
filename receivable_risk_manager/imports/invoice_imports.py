@@ -5,7 +5,6 @@ from pathlib import Path
 import frappe
 from frappe.utils import getdate, now_datetime
 
-
 DEFAULT_AS_OF_DATE = "2020-05-31"
 DEFAULT_BATCH_SIZE = 500
 

@@ -24,8 +24,7 @@ frappe.ui.form.on("AI Review Run", {
 					),
 					() => {
 						frappe.call({
-							method:
-								"receivable_risk_manager.receivable_risk_manager.doctype.ai_review_run.ai_review_run.start_ai_review_run",
+							method: "receivable_risk_manager.receivable_risk_manager.doctype.ai_review_run.ai_review_run.start_ai_review_run",
 							args: { run_name: frm.doc.name },
 							freeze: true,
 							freeze_message: __("Queueing review..."),

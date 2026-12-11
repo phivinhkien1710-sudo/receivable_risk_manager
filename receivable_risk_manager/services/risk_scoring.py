@@ -363,8 +363,7 @@ def _build_invoice_explanation(reasons, risk_level, suggested_action):
 		)
 
 	return (
-		" ".join(reasons)
-		+ f" Final classification: {risk_level} risk. Suggested action: {suggested_action}."
+		" ".join(reasons) + f" Final classification: {risk_level} risk. Suggested action: {suggested_action}."
 	)
 
 

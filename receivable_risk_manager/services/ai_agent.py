@@ -8,7 +8,6 @@ from frappe.utils import now_datetime
 
 from receivable_risk_manager.services.risk_audit import log_collection_action_event
 
-
 ACTION_DOCTYPE = "Collection Action"
 ASSESSMENT_DOCTYPE = "Invoice Risk Assessment"
 AUDIT_DOCTYPE = "Risk Audit Log"

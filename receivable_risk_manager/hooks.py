@@ -155,9 +155,7 @@ scheduler_events = {
 		# it. This closes that loop.
 		"receivable_risk_manager.tasks.hourly_reconcile_import_jobs"
 	],
-	"daily": [
-		"receivable_risk_manager.tasks.daily_recalculate_receivables_risk"
-	],
+	"daily": ["receivable_risk_manager.tasks.daily_recalculate_receivables_risk"],
 }
 
 # scheduler_events = {

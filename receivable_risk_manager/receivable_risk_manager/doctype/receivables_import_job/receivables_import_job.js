@@ -8,8 +8,7 @@ frappe.ui.form.on("Receivables Import Job", {
 
 		frm.add_custom_button(__("Validate"), () => {
 			frappe.call({
-				method:
-					"receivable_risk_manager.receivable_risk_manager.doctype.receivables_import_job.receivables_import_job.validate_import_file",
+				method: "receivable_risk_manager.receivable_risk_manager.doctype.receivables_import_job.receivables_import_job.validate_import_file",
 				args: {
 					job_name: frm.doc.name,
 				},
@@ -29,8 +28,7 @@ frappe.ui.form.on("Receivables Import Job", {
 					),
 					() => {
 						frappe.call({
-							method:
-								"receivable_risk_manager.receivable_risk_manager.doctype.receivables_import_job.receivables_import_job.run_import_job",
+							method: "receivable_risk_manager.receivable_risk_manager.doctype.receivables_import_job.receivables_import_job.run_import_job",
 							args: {
 								job_name: frm.doc.name,
 							},
@@ -79,7 +77,6 @@ function register_import_job_listener(frm) {
 		}
 	});
 }
-
 
 // The batch workflow menu. Every stage a user can run against this specific
 // import lives here, so an import is something you *process* rather than an

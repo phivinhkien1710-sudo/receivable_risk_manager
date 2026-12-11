@@ -11,7 +11,6 @@ from receivable_risk_manager.services.collection_actions import (
 )
 from receivable_risk_manager.services.follow_up import run_follow_up_check
 
-
 # Single-hop-per-save transitions needed to reach each target status from "Proposed".
 HOP_PATHS = {
 	"Open": ["Open"],
@@ -25,16 +24,13 @@ class TestFollowUp(FrappeTestCase):
 		setup_collection_action_workflow()
 		self.test_prefix = "TEST-RRM-FOLLOWUP"
 		self.customer_id = f"{self.test_prefix}-CUSTOMER"
-		self.customer = self.create_customer()
 		self._invoice_counter = 0
-		# Anchor on the same analysis_date the real pipeline uses (max posting_date
-		# across all Receivables Invoice, not wall-clock today) - the site's seed
-		# Collection Actions have due_dates set relative to that same anchor, so
-		# using it here means run_follow_up_check() never mistakes real seed data
-		# for stale (wall-clock today() is years past the seed dataset's dates).
+		self.addCleanup(self.cleanup)
+		self.customer = self.create_customer()
+		self.create_invoice(f"{self.test_prefix}-ANCHOR")
 		self.analysis_date = get_analysis_date()
 
-	def tearDown(self):
+	def cleanup(self):
 		for row in frappe.get_all(
 			"Collection Action", filters={"customer_id": self.customer_id}, fields=["name"]
 		):
@@ -55,7 +51,8 @@ class TestFollowUp(FrappeTestCase):
 		):
 			frappe.delete_doc("Risk Audit Log", row.name, force=True, ignore_permissions=True)
 
-		frappe.delete_doc("Receivables Customer", self.customer.name, force=True, ignore_permissions=True)
+		if frappe.db.exists("Receivables Customer", self.customer_id):
+			frappe.delete_doc("Receivables Customer", self.customer_id, force=True, ignore_permissions=True)
 
 		# run_follow_up_check() commits internally (matching the existing pattern in
 		# services/collection_actions.py), which breaks FrappeTestCase's per-test

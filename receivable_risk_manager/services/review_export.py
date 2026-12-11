@@ -3,7 +3,6 @@ from pathlib import Path
 
 import frappe
 
-
 CUSTOMER_EXPORT_FIELDS = [
 	"customer_id",
 	"customer_name",

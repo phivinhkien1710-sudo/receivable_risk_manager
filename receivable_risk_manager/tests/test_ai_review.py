@@ -22,7 +22,6 @@ from receivable_risk_manager.services.ai_review import (
 	reconcile,
 )
 
-
 MIN_CONFIDENCE = 0.7
 
 RULE_ESCALATE = {
@@ -223,7 +222,12 @@ class TestApplyVerdictOnExistingAction(FrappeTestCase):
 				"risk_score": 90,
 			}
 		)
-		rule_action = {"action_type": "Escalate Collection", "priority": "High", "due_date": None, "notes": "rule"}
+		rule_action = {
+			"action_type": "Escalate Collection",
+			"priority": "High",
+			"due_date": None,
+			"notes": "rule",
+		}
 		final_action = dict(rule_action)  # softened-and-overridden case: floor kept as-is
 		meta = {
 			"ai_proposed_action": "Immediate Follow-up",
@@ -243,7 +247,11 @@ class TestApplyVerdictOnExistingAction(FrappeTestCase):
 		)
 
 		refreshed = frappe.get_doc("Collection Action", self.existing_action.name)
-		self.assertEqual(refreshed.action_type, "Escalate Collection", "AI review must never change an existing action's type")
+		self.assertEqual(
+			refreshed.action_type,
+			"Escalate Collection",
+			"AI review must never change an existing action's type",
+		)
 		self.assertEqual(refreshed.ai_agreed_with_rules, 0)
 		self.assertEqual(refreshed.ai_proposed_action, "Immediate Follow-up")
 		self.assertEqual(refreshed.rule_proposed_action, "Escalate Collection")
@@ -267,7 +275,12 @@ class TestApplyVerdictOnExistingAction(FrappeTestCase):
 				"risk_score": 90,
 			}
 		)
-		rule_action = {"action_type": "Escalate Collection", "priority": "High", "due_date": None, "notes": "rule"}
+		rule_action = {
+			"action_type": "Escalate Collection",
+			"priority": "High",
+			"due_date": None,
+			"notes": "rule",
+		}
 		meta = {
 			"ai_proposed_action": "Escalate Collection",
 			"ai_reasoning": "Matches rule baseline.",
@@ -281,7 +294,10 @@ class TestApplyVerdictOnExistingAction(FrappeTestCase):
 		refreshed = frappe.get_doc("Collection Action", self.existing_action.name)
 		self.assertEqual(refreshed.ai_agreed_with_rules, 1)
 		self.assertFalse(
-			frappe.get_all("Risk Audit Log", filters={"external_invoice_id": self.external_invoice_id, "source": "AI Agent"}),
+			frappe.get_all(
+				"Risk Audit Log",
+				filters={"external_invoice_id": self.external_invoice_id, "source": "AI Agent"},
+			),
 			"a plain agreement shouldn't clutter the audit trail the way a disagreement does",
 		)
 
@@ -296,7 +312,12 @@ class TestApplyVerdictOnExistingAction(FrappeTestCase):
 				"risk_score": 90,
 			}
 		)
-		rule_action = {"action_type": "Send Reminder", "priority": "Medium", "due_date": None, "notes": "rule"}
+		rule_action = {
+			"action_type": "Send Reminder",
+			"priority": "Medium",
+			"due_date": None,
+			"notes": "rule",
+		}
 		meta = {
 			"ai_proposed_action": "Escalate Collection",
 			"ai_reasoning": "Customer context requires escalation.",
