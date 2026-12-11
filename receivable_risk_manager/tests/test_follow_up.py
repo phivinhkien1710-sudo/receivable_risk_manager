@@ -11,7 +11,6 @@ from receivable_risk_manager.services.collection_actions import (
 )
 from receivable_risk_manager.services.follow_up import run_follow_up_check
 
-
 # Single-hop-per-save transitions needed to reach each target status from "Proposed".
 HOP_PATHS = {
 	"Open": ["Open"],

@@ -3,7 +3,6 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-
 EXPECTED_COLUMNS = [
 	"business_code",
 	"customer_id",
@@ -70,9 +69,7 @@ def queue_import_job(job_name):
 	job = frappe.get_doc("Receivables Import Job", job_name)
 
 	if job.status not in QUEUEABLE_STATUSES:
-		frappe.throw(
-			f"Only a validated import job can be queued for import (current status: {job.status})."
-		)
+		frappe.throw(f"Only a validated import job can be queued for import (current status: {job.status}).")
 
 	job.status = "Queued"
 	job.save(ignore_permissions=True)

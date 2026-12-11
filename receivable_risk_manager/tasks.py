@@ -6,7 +6,6 @@ from receivable_risk_manager.services.customer_risk import recalculate_all_custo
 from receivable_risk_manager.services.follow_up import run_follow_up_check
 from receivable_risk_manager.services.invoice_risk import recalculate_all_invoice_risk_assessments
 
-
 LOGGER_NAME = "receivable_risk_manager"
 
 
@@ -169,7 +168,7 @@ def _result_has_errors(result):
 			return True
 
 	errors = result.get("errors")
-	if isinstance(errors, (list, tuple, dict, set)) and len(errors) > 0:
+	if isinstance(errors, list | tuple | dict | set) and len(errors) > 0:
 		return True
 	if isinstance(errors, str) and errors.strip():
 		return True

@@ -6,7 +6,6 @@ from frappe.model.document import Document
 
 from receivable_risk_manager.services.risk_audit import log_collection_action_event
 
-
 TERMINAL_STATUSES = ("Resolved", "Rejected")
 
 

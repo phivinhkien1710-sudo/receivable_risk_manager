@@ -5,7 +5,6 @@ from receivable_risk_manager.services.risk_audit import log_risk_change
 from receivable_risk_manager.services.risk_scoring import calculate_invoice_risk
 from receivable_risk_manager.services.risk_settings import get_scoring_settings
 
-
 INVOICE_DOCTYPE = "Receivables Invoice"
 CUSTOMER_DOCTYPE = "Receivables Customer"
 ASSESSMENT_DOCTYPE = "Invoice Risk Assessment"
@@ -65,10 +64,9 @@ def recalculate_invoice_risk_assessment(invoice_name, analysis_date=None):
 	invoice_doc = frappe.get_doc(INVOICE_DOCTYPE, invoice_name)
 
 	if not invoice_doc.is_open:
-		assessment_name = (
-			frappe.db.exists(ASSESSMENT_DOCTYPE, {"external_invoice_id": invoice_doc.invoice_id})
-			or frappe.db.exists(ASSESSMENT_DOCTYPE, {"receivables_invoice": invoice_doc.name})
-		)
+		assessment_name = frappe.db.exists(
+			ASSESSMENT_DOCTYPE, {"external_invoice_id": invoice_doc.invoice_id}
+		) or frappe.db.exists(ASSESSMENT_DOCTYPE, {"receivables_invoice": invoice_doc.name})
 		if assessment_name:
 			_mark_assessment_as_closed(assessment_name, invoice_doc)
 
@@ -90,10 +88,9 @@ def recalculate_invoice_risk_assessment(invoice_name, analysis_date=None):
 	settings = get_scoring_settings()
 	risk = calculate_invoice_risk(metrics, settings=settings)
 
-	assessment_name = (
-		frappe.db.exists(ASSESSMENT_DOCTYPE, {"external_invoice_id": invoice_doc.invoice_id})
-		or frappe.db.exists(ASSESSMENT_DOCTYPE, {"receivables_invoice": invoice_doc.name})
-	)
+	assessment_name = frappe.db.exists(
+		ASSESSMENT_DOCTYPE, {"external_invoice_id": invoice_doc.invoice_id}
+	) or frappe.db.exists(ASSESSMENT_DOCTYPE, {"receivables_invoice": invoice_doc.name})
 
 	if assessment_name:
 		assessment_doc = frappe.get_doc(ASSESSMENT_DOCTYPE, assessment_name)

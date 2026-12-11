@@ -27,9 +27,7 @@ def get_dashboard_summary():
 	frappe = get_frappe()
 
 	total_customers = frappe.db.count("Receivables Customer")
-	high_risk_customers = frappe.db.count(
-		"Receivables Customer", filters={"risk_level": "High"}
-	)
+	high_risk_customers = frappe.db.count("Receivables Customer", filters={"risk_level": "High"})
 	medium_high_open_invoices = frappe.db.count(
 		"Invoice Risk Assessment",
 		filters={
@@ -37,9 +35,7 @@ def get_dashboard_summary():
 			"risk_level": ["in", ["Medium", "High"]],
 		},
 	)
-	open_collection_actions = frappe.db.count(
-		"Collection Action", filters={"status": ["!=", "Resolved"]}
-	)
+	open_collection_actions = frappe.db.count("Collection Action", filters={"status": ["!=", "Resolved"]})
 	high_priority_open_actions = frappe.db.count(
 		"Collection Action",
 		filters={
@@ -254,9 +250,7 @@ def fill_missing_levels(rows, value_fieldname):
 		result.append(
 			{
 				"risk_level": level,
-				value_fieldname: float(value or 0)
-				if value_fieldname.endswith("amount")
-				else int(value or 0),
+				value_fieldname: float(value or 0) if value_fieldname.endswith("amount") else int(value or 0),
 			}
 		)
 

@@ -1,6 +1,5 @@
 import frappe
 
-
 INVOICE_DOCTYPE = "Receivables Invoice"
 
 
@@ -21,9 +20,7 @@ def validate_receivables_data_quality():
 		"closed_invoices": count_invoices({"is_open": 0}),
 		"unique_customers": count_unique_customers(),
 		"invalid_open_flags": count_invalid_open_flags(),
-		"invoices_with_negative_amount": count_invoices(
-			{"invoice_amount": ["<", 0]}
-		),
+		"invoices_with_negative_amount": count_invoices({"invoice_amount": ["<", 0]}),
 		"invoices_with_clear_date_but_open": count_invoices(
 			{
 				"is_open": 1,

@@ -5,7 +5,6 @@ from receivable_risk_manager.receivable_risk_manager.doctype.collection_action.c
 	TERMINAL_STATUSES,
 )
 
-
 INVOICE_DOCTYPE = "Receivables Invoice"
 ASSESSMENT_DOCTYPE = "Invoice Risk Assessment"
 ACTION_DOCTYPE = "Collection Action"
@@ -26,7 +25,9 @@ def get_analysis_date():
 
 	analysis_date = result[0].analysis_date if result else None
 	if not analysis_date:
-		frappe.throw("Cannot generate collection actions because no Receivables Invoice posting_date was found.")
+		frappe.throw(
+			"Cannot generate collection actions because no Receivables Invoice posting_date was found."
+		)
 
 	return getdate(analysis_date)
 
@@ -64,9 +65,7 @@ def get_action_from_assessment(assessment_doc, analysis_date):
 			"action_type": "Send Reminder",
 			"priority": "Medium",
 			"due_date": add_days(analysis_date, 3),
-			"notes": (
-				f"Medium-risk invoice {assessment_doc.external_invoice_id}. Send payment reminder."
-			),
+			"notes": (f"Medium-risk invoice {assessment_doc.external_invoice_id}. Send payment reminder."),
 		}
 
 	return None
