@@ -169,7 +169,7 @@ def _result_has_errors(result):
 			return True
 
 	errors = result.get("errors")
-	if isinstance(errors, (list, tuple, dict, set)) and len(errors) > 0:
+	if isinstance(errors, list | tuple | dict | set) and len(errors) > 0:
 		return True
 	if isinstance(errors, str) and errors.strip():
 		return True
