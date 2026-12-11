@@ -557,7 +557,6 @@ def run_ai_review(run_name):
 
 	run = frappe.get_doc(RUN_DOCTYPE, run_name)
 	settings = get_review_settings()
-	analysis_date = get_analysis_date()
 
 	run.db_set(
 		{
@@ -627,6 +626,7 @@ def run_ai_review(run_name):
 			frappe.db.commit()
 			return {"status": "Completed", "reason": "stale_batch", "assessments_in_scope": 0}
 
+	analysis_date = get_analysis_date() if rows else None
 	counters = {
 		"assessments_in_scope": len(rows),
 		"assessments_reviewed": 0,
