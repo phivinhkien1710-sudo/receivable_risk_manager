@@ -2,7 +2,6 @@ import frappe
 
 from receivable_risk_manager.services.risk_scoring import get_default_scoring_settings
 
-
 RISK_SETTINGS_DOCTYPE = "Risk Settings"
 
 
@@ -20,7 +19,9 @@ def get_scoring_settings() -> dict:
 
 	medium_threshold = _safe_number(risk_settings.medium_risk_threshold, settings["medium_risk_threshold"])
 	high_threshold = _safe_number(risk_settings.high_risk_threshold, settings["high_risk_threshold"])
-	late_payment_weight = _safe_number(risk_settings.late_payment_weight, settings["customer_late_payment_medium_weight"])
+	late_payment_weight = _safe_number(
+		risk_settings.late_payment_weight, settings["customer_late_payment_medium_weight"]
+	)
 	overdue_weight = _safe_number(risk_settings.overdue_weight, settings["invoice_overdue_medium_weight"])
 	high_outstanding_weight = _safe_number(
 		risk_settings.high_outstanding_weight,

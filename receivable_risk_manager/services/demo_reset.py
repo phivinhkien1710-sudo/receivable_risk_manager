@@ -17,7 +17,6 @@ expecting the actions they once produced to still exist.
 
 import frappe
 
-
 TABLES_IN_DELETE_ORDER = [
 	"Collection Action",
 	"Risk Audit Log",

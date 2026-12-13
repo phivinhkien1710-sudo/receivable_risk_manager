@@ -14,9 +14,7 @@ class TestImportJobQueueing(FrappeTestCase):
 		self.job.insert(ignore_permissions=True)
 
 	def tearDown(self):
-		frappe.delete_doc(
-			"Receivables Import Job", self.job.name, force=True, ignore_permissions=True
-		)
+		frappe.delete_doc("Receivables Import Job", self.job.name, force=True, ignore_permissions=True)
 
 	def test_queue_import_job_sets_status_and_enqueues_background_job(self):
 		with patch("frappe.enqueue") as mock_enqueue:

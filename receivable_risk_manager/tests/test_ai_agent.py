@@ -51,9 +51,10 @@ class TestAiAgent(FrappeTestCase):
 			"drafted_message": "Dear customer, your invoice is overdue. Please pay immediately.",
 		}
 
-		with patch(
-			"receivable_risk_manager.services.ai_agent._claude_cli_available", return_value=True
-		), patch("receivable_risk_manager.services.ai_agent._call_claude", return_value=drafted):
+		with (
+			patch("receivable_risk_manager.services.ai_agent._claude_cli_available", return_value=True),
+			patch("receivable_risk_manager.services.ai_agent._call_claude", return_value=drafted),
+		):
 			result = draft_ai_recommendation(action.name)
 
 		self.assertEqual(result["status"], "drafted")
@@ -77,9 +78,10 @@ class TestAiAgent(FrappeTestCase):
 	def test_failed_call_is_recorded_and_does_not_raise(self):
 		action = self.create_proposed_action()
 
-		with patch(
-			"receivable_risk_manager.services.ai_agent._claude_cli_available", return_value=True
-		), patch("receivable_risk_manager.services.ai_agent._call_claude", side_effect=Exception("boom")):
+		with (
+			patch("receivable_risk_manager.services.ai_agent._claude_cli_available", return_value=True),
+			patch("receivable_risk_manager.services.ai_agent._call_claude", side_effect=Exception("boom")),
+		):
 			result = draft_ai_recommendation(action.name)
 
 		self.assertEqual(result["status"], "failed")
@@ -93,11 +95,12 @@ class TestAiAgent(FrappeTestCase):
 		# site-wide by design, so other Proposed rows may legitimately exist already.
 		action = self.create_proposed_action()
 
-		with patch(
-			"receivable_risk_manager.services.ai_agent._claude_cli_available", return_value=True
-		), patch(
-			"receivable_risk_manager.services.ai_agent._call_claude",
-			return_value={"recommendation_summary": "s", "drafted_message": "m"},
+		with (
+			patch("receivable_risk_manager.services.ai_agent._claude_cli_available", return_value=True),
+			patch(
+				"receivable_risk_manager.services.ai_agent._call_claude",
+				return_value={"recommendation_summary": "s", "drafted_message": "m"},
+			),
 		):
 			summary = generate_ai_drafts_for_proposed_actions()
 

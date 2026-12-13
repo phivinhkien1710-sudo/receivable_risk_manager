@@ -1,7 +1,6 @@
 import frappe
 from frappe.utils import now_datetime
 
-
 INVOICE_DOCTYPE = "Receivables Invoice"
 CUSTOMER_DOCTYPE = "Receivables Customer"
 BATCH_SIZE = 200
@@ -111,9 +110,7 @@ def _calculate_customer_metrics(customer_id: str) -> dict:
 
 	closed_invoice_count = metrics.closed_invoice_count or 0
 	late_invoice_count = metrics.late_invoice_count or 0
-	late_payment_rate = (
-		(late_invoice_count / closed_invoice_count) * 100 if closed_invoice_count else 0
-	)
+	late_payment_rate = (late_invoice_count / closed_invoice_count) * 100 if closed_invoice_count else 0
 
 	return {
 		"customer_id": customer_id,

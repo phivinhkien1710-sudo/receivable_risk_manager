@@ -11,7 +11,6 @@ silently emptying the older batch.
 import frappe
 from frappe.utils import now_datetime
 
-
 BATCH_MEMBER_DOCTYPE = "Receivables Batch Member"
 INVOICE_DOCTYPE = "Receivables Invoice"
 ASSESSMENT_DOCTYPE = "Invoice Risk Assessment"

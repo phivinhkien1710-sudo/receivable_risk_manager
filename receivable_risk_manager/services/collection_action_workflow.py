@@ -1,6 +1,5 @@
 import frappe
 
-
 DOCTYPE = "Collection Action"
 WORKFLOW_NAME = "Collection Action Workflow"
 WORKFLOW_STATE_FIELD = "status"
@@ -125,6 +124,6 @@ def _ensure_workflow_action_master(action_name):
 	if frappe.db.exists("Workflow Action Master", action_name):
 		return
 
-	frappe.get_doc(
-		{"doctype": "Workflow Action Master", "workflow_action_name": action_name}
-	).insert(ignore_permissions=True)
+	frappe.get_doc({"doctype": "Workflow Action Master", "workflow_action_name": action_name}).insert(
+		ignore_permissions=True
+	)

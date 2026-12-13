@@ -10,7 +10,6 @@ from receivable_risk_manager.services.collection_actions import (
 )
 from receivable_risk_manager.services.risk_audit import log_collection_action_event
 
-
 ESCALATION_ACTION_TYPE = "Escalate Collection"
 ESCALATION_PRIORITY = "High"
 RISK_SETTINGS_DOCTYPE = "Risk Settings"

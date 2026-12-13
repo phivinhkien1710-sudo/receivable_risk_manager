@@ -10,8 +10,7 @@ frappe.query_reports["Collection Action Queue"] = {
 			fieldname: "status",
 			label: __("Status"),
 			fieldtype: "Select",
-			options:
-				"\nProposed\nOpen\nContacted\nPromised to Pay\nEscalated\nResolved\nRejected",
+			options: "\nProposed\nOpen\nContacted\nPromised to Pay\nEscalated\nResolved\nRejected",
 			default: "Open",
 			description: __("Leave as Open for the active collection queue."),
 		},

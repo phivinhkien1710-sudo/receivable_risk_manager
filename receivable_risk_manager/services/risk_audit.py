@@ -1,7 +1,6 @@
 import frappe
 from frappe.utils import now_datetime
 
-
 AUDIT_DOCTYPE = "Risk Audit Log"
 
 
@@ -54,6 +53,7 @@ def log_risk_change(
 			message=frappe.get_traceback(),
 		)
 		return None
+
 
 def log_collection_action_event(
 	collection_action_name,

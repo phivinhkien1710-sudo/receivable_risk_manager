@@ -12,7 +12,6 @@ rewriting every Link reference across all four doctypes."""
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-
 TITLED_DOCTYPES = [
 	"Receivables Invoice",
 	"Receivables Customer",
