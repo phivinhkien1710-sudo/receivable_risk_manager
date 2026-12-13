@@ -1,4 +1,5 @@
 import frappe
+from frappe import _
 from frappe.utils import add_days, getdate, now_datetime
 
 from receivable_risk_manager.receivable_risk_manager.doctype.collection_action.collection_action import (
@@ -26,7 +27,7 @@ def get_analysis_date():
 	analysis_date = result[0].analysis_date if result else None
 	if not analysis_date:
 		frappe.throw(
-			"Cannot generate collection actions because no Receivables Invoice posting_date was found."
+			_("Cannot generate collection actions because no Receivables Invoice posting_date was found.")
 		)
 
 	return getdate(analysis_date)
